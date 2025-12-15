@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak - Laras Collections</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>Laras Collections</h1>
+    <nav>
+  <ul class="nav-menu">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="tentang.html">Tentang Kami</a></li>
+    <li><a href="produk.html">Produk</a></li>
+    <li><a href="Galeri1.html">Galeri</a></li>
+    <li><a href="kontak.html" class="active">Kontak</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <!-- ===== Konten Utama ===== -->
+  <main>
+    <h2>Hubungi Kami</h2>
+    <p>Silakan isi formulir berikut untuk menghubungi tim <strong>Laras Collections</strong>:</p>
+
+    <form id="formKontak" action="#" method="post">
+      <label for="nama">Nama:</label><br>
+      <input type="text" id="nama" name="nama" />
+      <span class="error" id="errorNama"></span><br><br>
+
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" name="email" />
+      <span class="error" id="errorEmail"></span><br><br>
+
+      <label for="kategori">Kategori Pesan:</label><br>
+      <select id="kategori" name="kategori">
+        <option value="">-- Pilih Kategori --</option>
+        <option value="umum">Umum</option>
+        <option value="produk">Produk</option>
+        <option value="kerjasama">Kerja Sama</option>
+      </select>
+      <span class="error" id="errorKategori"></span><br><br>
+
+      <label for="pesan">Pesan:</label><br>
+      <textarea id="pesan" name="pesan" rows="5" cols="30"></textarea>
+      <span class="error" id="errorPesan"></span><br><br>
+
+      <input type="checkbox" id="langganan" name="langganan" value="ya">
+      <label for="langganan">Saya ingin menerima newsletter</label><br><br>
+
+      <button type="submit">Kirim</button>
+    </form>
+
+    <button type="button" id="clearBtn">Clear Data</button>
+    <p id="errorMsg" style="color:red;"></p>
+    <p id="successMsg" style="color:green;"></p>
+
+    <hr>
+    <label for="temaSelect">Pilih Tema Warna: </label>
+    <select id="temaSelect">
+      <option value="white">Putih</option>
+      <option value="lightblue">Biru Muda</option>
+      <option value="lightyellow">Kuning Muda</option>
+    </select>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2025 Laras Collections. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("formKontak");
+    const nama = document.getElementById("nama");
+    const email = document.getElementById("email");
+    const kategori = document.getElementById("kategori");
+    const pesan = document.getElementById("pesan");
+
+    const errorNama = document.getElementById("errorNama");
+    const errorEmail = document.getElementById("errorEmail");
+    const errorKategori = document.getElementById("errorKategori");
+    const errorPesan = document.getElementById("errorPesan");
+
+    const errorMsg = document.getElementById("errorMsg");
+    const successMsg = document.getElementById("successMsg");
+    const clearBtn = document.getElementById("clearBtn");
+
+    clearBtn.addEventListener("click", function () {
+      form.reset();
+      errorMsg.textContent = "";
+      successMsg.textContent = "";
+      errorNama.textContent = "";
+      errorEmail.textContent = "";
+      errorKategori.textContent = "";
+      errorPesan.textContent = "";
+    });
+
+    form.addEventListener("submit", function (event) {
+      let valid = true;
+
+      // Validasi Nama
+      if (nama.value.trim() === "") {
+        errorNama.textContent = "Nama wajib diisi.";
+        valid = false;
+      } else {
+        errorNama.textContent = "";
+      }
+
+      // Validasi Email (@gmail.com)
+      const emailPattern = /^[^@]+@gmail\.com$/i;
+      if (!emailPattern.test(email.value)) {
+        errorEmail.textContent = "Email harus @gmail.com dan format valid.";
+        valid = false;
+      } else {
+        errorEmail.textContent = "";
+      }
+
+      // Validasi Kategori
+      if (kategori.value === "") {
+        errorKategori.textContent = "Pilih kategori pesan.";
+        valid = false;
+      } else {
+        errorKategori.textContent = "";
+      }
+
+      // Validasi Pesan
+      if (pesan.value.trim().length < 10) {
+        errorPesan.textContent = "Pesan minimal 10 karakter.";
+        valid = false;
+      } else {
+        errorPesan.textContent = "";
+      }
+
+      if (!valid) {
+        event.preventDefault();
+      } else {
+        successMsg.textContent = "Pesan berhasil dikirim!";
+        errorMsg.textContent = "";
+        form.reset();
+      }
+    });
+
+    // Event ubah tema warna
+    document.getElementById("temaSelect").addEventListener("change", function () {
+      document.body.style.backgroundColor = this.value;
+    });
+
+  });
+  </script>
+
+</body>
+</html>

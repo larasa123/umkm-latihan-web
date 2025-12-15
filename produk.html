@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk - UMKM Laras Collections</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Laras Collections</h1>
+        <nav>
+  <ul class="nav-menu">
+    <li><a href="index.html">Beranda</a></li>
+    <li><Tentang href="tentang.html">Tentang Kami</a></li>
+    <li><a href="produk.html" class="active">Produk</a></li>
+    <li><a href="Galeri1.html">Galeri</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main>
+        <h2>Produk Unggulan Kami</h2>
+        <p>Berikut daftar produk Celana Kulot yang kami sediakan:</p>
+
+        <table border="1" cellspacing="0" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Ukuran</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Celana Kulot Casual</td><td>All size</td><td>Rp 85.000</td></tr>
+                <tr><td>Celana Kulot Jeans</td><td>All size</td><td>Rp 120.000</td></tr>
+                <tr><td>Celana Kulot Cargo</td><td>All size</td><td>Rp 95.000</td></tr>
+                <tr><td>Rok Jeans Kulot</td><td>All size</td><td>Rp 110.000</td></tr>
+                <tr><td>Celana Jeans</td><td>All size</td><td>Rp 130.000</td></tr>
+                <tr><td>Kulot Jeans</td><td>All size</td><td>Rp 115.000</td></tr>
+                <tr><td>Celana Cutbray Jeans</td><td>All size</td><td>Rp 125.000</td></tr>
+                <tr>
+                    <td colspan="3" style="text-align: center; background-color: #eee;">
+                        Semua harga sudah termasuk PPN
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Profil Produk</h3>
+        <section class="produk">
+            <div class="card">
+                <img src="kulot casual.jpg" alt="Celana Kulot Casual" width="300" />
+                <h4>Celana Kulot Casual</h4>
+                <p>Kulot pilihan dengan bahan nyaman dan elegan, cocok untuk kegiatan sehari-hari maupun acara spesial.</p>
+                <p><p class="rating"> <span id="hasil-rating">★★★★ Rekomendasi Biasa</span></p></p>
+            </div>
+        </section>
+
+        <h3>Dengarkan Cerita Kami</h3>
+        <audio controls>
+            <source src="audio.umkm.mp3" type="audio/mpeg">
+            Audio tidak tersedia di browser Anda.
+        </audio>
+
+        <video width="320" height="240" controls>
+            <source src="video.kulot.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video.
+        </video>
+
+        <!-- Tambahan interaktif dari JavaScript -->
+
+        <h3> Layanan Unggulan Kami</h3>
+        <ul id="layanan-list"></ul>
+
+        <h3> Cek Kategori Usia Pelanggan</h3>
+        <section class="cek-usia">
+            <label for="usia">Masukkan usia Anda:</label><br>
+            <input type="number" id="usia" placeholder="Contoh: 25">
+            <button type="button" onclick="cekUsia()">Cek</button>
+            <p id="hasilUsia"></p>
+        </section>
+
+        <h3> Hubungi Kami</h3>
+        <form onsubmit="return cekForm()">
+            <label for="namaProduk">Nama Produk:</label><br>
+            <input type="text" id="namaProduk" placeholder="Masukkan nama produk"><br><br>
+
+            <label for="jumlah">Jumlah:</label><br>
+            <input type="number" id="jumlah" placeholder="Masukkan jumlah"><br><br>
+
+            <button type="submit">Kirim</button>
+            <button type="reset">Reset</button>
+        </form>
+    </main>
+        <h3>Daftar Wishlist Produk</h3>
+        <form>
+        <input type="text" id="produkInput" placeholder="Nama produk..."
+        />
+        <p>Preview: <span id="previewProduk"></span></p>
+        <button id="tambahBtn">Tambah Produk</button>
+    </form>
+
+    <ul id="daftarProduk"></ul>
+    <hr />
+
+    <label for="temaSelect">Pilih Tema Warna: </label>
+    <select id="temaSelect">
+        <option value="white">Putih</option>
+        <option value="lightblue">Biru Muda</option>
+        <option value="lightyellow">Kuning Muda</option>
+    </select>
+
+    <footer>
+        <p>&copy; 2025 Laras Collections</p>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const produkInput = document.getElementById("produkInput");
+    const tambahBtn = document.getElementById("tambahBtn");
+    const daftarProduk = document.getElementById("daftarProduk");
+    const previewProduk = document.getElementById("previewProduk");
+    const temaSelect = document.getElementById("temaSelect");
+
+    // Event 1: Tambah Produk ke daftar (click)
+    tambahBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const namaProduk = produkInput.value.trim();
+        if (namaProduk !== "") {
+        const li = document.createElement("li");
+        li.textContent = namaProduk;
+
+        // Tambahkan Event Hover (mouseover & mouseout)
+        li.addEventListener("mouseover", () => li.style.backgroundColor = "#e0e0e0");
+        li.addEventListener("mouseout", () => li.style.backgroundColor = "");
+
+        // Tambahkan Event Hapus (dblclick)
+        li.addEventListener("dblclick", () => {
+            if (confirm("Yakin ingin menghapus produk ini?")) {
+            li.remove();
+            }
+        });
+
+      daftarProduk.appendChild(li);
+      produkInput.value = "";
+      previewProduk.textContent = "";
+    }
+  });
+
+  // Event 2: Preview input secara langsung (keyup)
+  produkInput.addEventListener("keyup", function () {
+    previewProduk.textContent = produkInput.value;
+  });
+
+  // Event 3: Ubah tema background (change)
+  temaSelect.addEventListener("change", function () {
+    document.body.style.backgroundColor = temaSelect.value;
+  });
+});
+</script>
+   
+</body>
+</html>

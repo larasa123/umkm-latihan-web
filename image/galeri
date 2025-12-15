@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri - Laras Collections</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Laras Collections</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="galeri.html" class="active">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main>
+    <h2>Galeri Koleksi Kulot & Gaya Kasual</h2>
+    
+    <section class="galeri">
+      <div class="card">
+        <img src="celana kulot.jpg" alt="Kulot bahan linen warna netral">
+        <p>Kulot bahan linen dengan warna netral — cocok untuk tampilan santai dan elegan.</p>
+      </div>
+
+      <div class="card">
+        <img src="kulot jens.jpg" alt="Kulot jeans trendi">
+        <p>Kulot jeans dengan potongan longgar — gaya kasual yang tetap stylish di segala suasana.</p>
+      </div>
+
+      <div class="card">
+        <img src="kulot casual.jpg" alt="Kulot casual modern">
+        <p>Kulot kasual modern dengan bahan ringan — ideal untuk aktivitas harian yang nyaman.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Laras Collections. Hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>

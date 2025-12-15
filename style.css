@@ -1,0 +1,250 @@
+/* ======================
+   GLOBAL
+====================== */
+:root {
+  --pink-bg: #fdecef;
+  --pink-main: #f4a7b9;
+  --pink-soft: #f9c5d1;
+  --pink-dark: #e47aa0;
+  --text-main: #5a3b45;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--pink-bg);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  color: var(--pink-dark);
+  text-align: center;
+  margin: 30px 0 20px;
+}
+
+/* default semua gambar */
+img {
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+  margin: auto;
+}
+
+/* ======================
+   HEADER & NAV
+====================== */
+header {
+  background-color: var(--pink-main);
+  color: var(--white);
+  padding: 15px 20px;
+}
+
+/* NAVBAR */
+nav {
+  background-color: var(--pink-soft);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* container nav + logo */
+.nav-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-menu {
+  margin-top: 10px;
+}
+
+
+/* logo */
+.logo img {
+  width: 80px;   /* KECILIN LOGO DI SINI */
+  height: auto;
+}
+
+/* menu */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  margin: 0;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 16px;
+  padding-bottom: 4px;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  border-bottom: 2px solid var(--white);
+}
+
+/* ======================
+   HERO
+====================== */
+.hero {
+  background: linear-gradient(#fdecef, #f9c5d1);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ======================
+   SECTION
+====================== */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.keunggulan,
+.testimoni {
+  background-color: var(--white);
+  border-radius: 12px;
+  margin-bottom: 40px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.fitur-list {
+  list-style: none;
+  padding: 0;
+}
+
+.fitur-list li {
+  background-color: var(--pink-bg);
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 8px;
+  max-width: 500px;
+}
+
+/* ======================
+   CARD
+====================== */
+.produk,
+.galeri {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3,
+.card h4 {
+  color: var(--pink-dark);
+}
+
+.card p {
+  font-size: 14px;
+  padding: 0 15px 15px;
+}
+
+.rating {
+  color: var(--pink-dark);
+  font-weight: bold;
+}
+
+/* ======================
+   FORM
+====================== */
+form {
+  background: var(--white);
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+form button {
+  background-color: var(--pink-main);
+  color: var(--white);
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: var(--pink-dark);
+}
+
+.error {
+  color: red;
+  font-size: 0.8rem;
+}
+
+/* ======================
+   FOOTER
+====================== */
+footer {
+  background-color: var(--pink-main);
+  color: var(--white);
+  text-align: center;
+  padding: 15px;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo img {
+    width: 60px;
+  }
+}
